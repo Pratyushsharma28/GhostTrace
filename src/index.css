@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+@theme {
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Space Grotesk', 'Manrope', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    --gt-bg: #10110E;
+    --gt-inset: #141511;
+    --gt-panel: #191A16;
+    --gt-elevated: #24251F;
+    --gt-border: #383A30;
+    --gt-border-strong: #4E5144;
+    --gt-text-primary: #F4F4E9;
+    --gt-text-secondary: #A5A79B;
+    --gt-text-muted: #76786D;
+    --gt-lime: #C7FF35;
+    --gt-coral: #FF654F;
+    --gt-amber: #FFB547;
+  }
+
+  html {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--gt-bg);
+    color: var(--gt-text-primary);
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', 'Manrope', sans-serif;
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Architectural subtle surface grid texture for focal editorial blocks */
+.gt-grid-surface {
+  background-image:
+    linear-gradient(to right, rgba(56, 58, 48, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 58, 48, 0.22) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Custom architectural scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #10110E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #383A30;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A5A79B;
+}
+
+/* React Flow Obsidian Neon theme overrides */
+.react-flow__attribution {
+  display: none !important;
+}
+
+.react-flow__controls {
+  background: #191A16 !important;
+  border: 1px solid #383A30 !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  background: #191A16 !important;
+  border-bottom: 1px solid #383A30 !important;
+  fill: #A5A79B !important;
+  width: 30px !important;
+  height: 30px !important;
+  transition: background-color 150ms ease, fill 150ms ease;
+}
+
+.react-flow__controls-button:hover {
+  background: #24251F !important;
+  fill: #C7FF35 !important;
+}
+
+.react-flow__controls-button:last-child {
+  border-bottom: none !important;
+}
+
+.react-flow__minimap {
+  background: #141511 !important;
+  border: 1px solid #383A30 !important;
+  border-radius: 4px !important;
+}
+
+.react-flow__edge-path {
+  transition: stroke 180ms ease, stroke-width 180ms ease;
+}
+
+/* Clean print formatting for Reports view */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #10110E !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-surface {
+    background: #ffffff !important;
+    color: #10110E !important;
+    border-color: #d4d4c8 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
